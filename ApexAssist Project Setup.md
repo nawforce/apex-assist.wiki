@@ -1,6 +1,4 @@
-# ApexAssist Project Setup
-
-> The code analysis in [ApexAssist](https://marketplace.visualstudio.com/items?itemName=KevinJones.apex-assist) is provided by the [apex-link](https://github.com/nawforce/apex-link) library. These instructions are really about how to setup apex-link, any tool based on this library will operate the same way. If you interested in how metadata is managed internally within **ApexAssist** see [[Understanding Metadata Layering|Layering]]
+> The code analysis in [ApexAssist](https://marketplace.visualstudio.com/items?itemName=KevinJones.apex-assist) is provided by the [apex-link](https://github.com/nawforce/apex-link) library. These instructions are really about how to setup apex-link, any tool based on this library will operate the same way. If you are interested in how metadata is managed internally within **ApexAssist** see [[Understanding Metadata Layering|Metadata Layering]]
  
 ## MDAPI format projects
 
@@ -20,7 +18,7 @@ Definitions for Standard Objects and Platform APIs are built into the tooling.
 
 ### Importing Metadata
 
-If your project does not contain all the metadata reference from Apex classes and triggers there are two ways you work around this. The preferred approach is to import definitions for the missing metadata from an org where you have it available. There is a second approach where you can declare that the metadata is not available which is discussed in the next section. 
+If your project does not contain all the metadata referenced from Apex classes and triggers then you will likely see a lot of error messages relating to these metadata items. There are two ways to fix this. The preferred approach is to import definitions for the missing metadata from an org where you have it available. In the second approach you can declare that the metadata is not available for analysis, this is discussed in the next section. 
 
 The simplest way to import is to use the 'Assist: Download metadata from org' from the VSCode command palette:
 
@@ -28,11 +26,13 @@ The simplest way to import is to use the 'Assist: Download metadata from org' fr
 
 When this command is run it will prompt you to pick the namespaces for the metadata to download, download the metadata to a '.apexlink' directory in your workspace and update sfdx-project.json to indicate the metadata is available.
 
-There is screen recording of this process on [YouTube](https://www.youtube.com/watch?v=B4lznOZ7Wts). 
+There is screen recording of this on [YouTube](https://www.youtube.com/watch?v=B4lznOZ7Wts). 
+
+This download process replaces any previously downloaded metadata each time it is run so is not as useful where you need to import many namespaces. As an alternative you can use the [apex-link sfdx plugin](https://www.npmjs.com/package/apexlink) to download/update metadata incrementally. It is likely that a future release will contain an improved download model for supporting working with larger numbers of packages.
 
 #### Ordering Downloaded Metadata
 
-As explained in [[Understanding Metadata Layering|Layering]] **ApexAssist** manages metadata in layers that must be arranged in a deployable order. The ordering used is described in a 'additionalNamespaces' section of your sfdx-project.json file:
+As explained in [[Understanding Metadata Layering|Metadata Layering]] **ApexAssist** manages metadata in layers that must be arranged in a deployable order. The ordering used is described in a 'additionalNamespaces' section of your sfdx-project.json file:
 
 ```
 {
@@ -50,7 +50,7 @@ As explained in [[Understanding Metadata Layering|Layering]] **ApexAssist** mana
 }
 ```
 
-In this example metadata from ns1 is layered beneath metadata for ns2. This means ns2 metadata can reference ns1, but ns1 can not reference metadata for ns2. For each entry the metadata is assumed to be stored in your workspace _.apexlink/gulp/\<namespace>_ directory.  
+In this example, metadata from ns1 is layered beneath metadata for ns2. This means ns2 metadata can reference ns1, but ns1 can not reference metadata for ns2. For each entry the metadata is assumed to be stored in your workspace _.apexlink/gulp/\<namespace>_ directory.  
 
 ### Declaring Missing Metadata
 
@@ -76,5 +76,5 @@ As an alternative to importing you can also specify the metadata for specific na
 }
 ```
 
-In this example any references found to the namespace ns1 are assumed to be valid and so no errors will be generated for those references. Of **ApexAssist** has no way to check if they are valid or not, you will only find out if they are when you try and deploy your apex code.
+In this example, any references found to the namespace ns1 are assumed to be valid and so no errors will be generated for those references. Of **ApexAssist** has no way to check if they are valid or not, you will only find out if they are when you try and deploy your apex code.
 

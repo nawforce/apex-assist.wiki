@@ -1,5 +1,3 @@
-# Understanding Metadata Layering
-
 The **ApexAssist** analysis organises metadata into a series of layers where each layer adds to the metadata of the layer below. The top-most layer is always for non-namespaced metadata, be that unmanaged metadata or metadata from an unlocked package that does not use a namespace. The bottom most layer contains the platform standard objects and access to platform namespaces such as System or Schema. In the middle you may have namespaced data from managed or unlocked packages.
 
 For example, a stack of layers may look like:
