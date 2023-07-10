@@ -4,7 +4,7 @@
 
 As described in [[Understanding Metadata Layering|Metadata Layering]] metadata is loaded in layers which mimic deploy ordering. The validation rules in prior versions enforced that only unmanaged Apex code could reference unmanaged metadata. While this is in general a good model for managed package development it could make org-dependent package work difficult.   
 
-To ease this the validation rules have been changed so that any later layer may access metadata in an earlier layer that does no have a namespace. We would typically expect this to be useful when developing org-dependent packages which use namespaces. In these cases metadata definitions can be downloaded from an org, see [[Project Setup|Project Setup]], and then local workspace metadata may reference the downloaded metadata. Cross namespace restrictions still apply, for example a class in one namespace will not be visible to classes of another namespace unless it is global.     
+To ease this the validation rules have been changed so that any later layer may access metadata in an earlier layer that does no have a namespace. We would typically expect this to be useful when developing org-dependent packages which use namespaces. In these cases metadata definitions can be downloaded from an org, see [[ApexAssist Project Setup|Project Setup]], and then local workspace metadata may reference the downloaded metadata. Cross namespace restrictions still apply, for example a class in one namespace will not be visible to classes of another namespace unless it is global.     
 
 ## Platform additions
 
